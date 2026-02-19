@@ -1,3 +1,4 @@
+/* style.css (FULL) */
 :root{
   --intel-blue:#0068B5;
   --intel-blue-dark:#004A86;
@@ -24,9 +25,50 @@ body{
   background-attachment: fixed;
 }
 
+/* Fix RTL mobile horizontal page pan */
+html, body{
+  overflow-x: hidden;
+}
+
+@media (max-width: 750px){
+  .timeline{
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+}
+
+
+/* Skip link */
+.skip-link{
+  position:absolute;
+  left:-999px;
+  top:10px;
+  background:#fff;
+  color:#000;
+  padding:10px 14px;
+  border-radius:10px;
+  border:2px solid var(--intel-blue);
+  z-index:9999;
+}
+.skip-link:focus{
+  left:10px;
+}
+
+/* Top bar */
+.topbar{
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.lang-select{
+  width: 190px;
+}
+
+/* Container panel */
 .page{
   background: rgba(245, 247, 251, 1.0);
   border-radius: 18px;
+  padding-bottom: 30px;
 }
 
 img{
@@ -34,23 +76,13 @@ img{
   max-width:100%;
 }
 
-.page{
-  width:min(1100px,92%);
-  margin:0 auto;
-  padding:30px 0 50px;
-}
-
-/* =====================
-   HERO
-===================== */
+/* HERO */
 .hero{
   background:linear-gradient(135deg,var(--intel-blue),var(--intel-blue-dark));
   color:white;
 }
 
 .hero-inner{
-  width:min(1100px,92%);
-  margin:0 auto;
   padding:34px 0;
   display:flex;
   align-items:center;
@@ -70,22 +102,38 @@ img{
   color:rgba(255,255,255,0.92);
 }
 
-/* =====================
-   SECTION
-===================== */
+/* Section headings */
 .section-title{
-  margin:0 0 14px;
   color:var(--intel-blue-dark);
 }
 
-.hint{
-  margin-top:14px;
-  color:var(--muted);
+/* Bootstrap helper */
+.text-intel{ color: var(--intel-blue) !important; }
+
+/* Intel button */
+.btn-intel{
+  background: var(--intel-blue);
+  border-color: var(--intel-blue);
+  color: #fff;
+}
+.btn-intel:hover,
+.btn-intel:focus{
+  background: var(--intel-blue-dark);
+  border-color: var(--intel-blue-dark);
+  color:#fff;
+}
+
+/* Cards in the 3-column section */
+.info-card{
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.10);
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 10px 24px rgba(0,0,0,0.10);
 }
 
 /* =====================
    TIMELINE (DESKTOP)
-   Key fix: fixed height + reserved scrollbar space
 ===================== */
 .timeline{
   display:flex;
@@ -94,35 +142,41 @@ img{
   overflow-x:auto;
   overflow-y:hidden;
 
-  /* IMPORTANT: prevents scrollbar from shifting when cards reveal details */
+  /* Prevent scrollbar shifting when details reveal */
   height: 420px;
-
-  /* Extra padding keeps scrollbar far from hover expansion */
   padding-bottom: 32px;
 
-  /* Scroll snapping */
   scroll-snap-type:x mandatory;
   scroll-behavior:smooth;
 
-  /* Drag UX */
   cursor:grab;
   touch-action:pan-x;
   user-select:none;
 
-  /* Prevent scrollbar jumping */
   scrollbar-gutter: stable;
 }
 
-/* Bigger Intel-blue scrollbar */
-.timeline::-webkit-scrollbar{
-  height:18px;
+/* RTL: only reverse timeline order on DESKTOP */
+@media (min-width: 751px){
+  body.rtl .timeline{
+    flex-direction: row-reverse;
+  }
 }
 
+/* RTL: on MOBILE, force vertical stacking no matter what */
+@media (max-width: 750px){
+  body.rtl .timeline{
+    flex-direction: column;
+  }
+}
+
+
+/* Bigger Intel-blue scrollbar */
+.timeline::-webkit-scrollbar{ height:18px; }
 .timeline::-webkit-scrollbar-track{
   background:rgba(0,0,0,0.10);
   border-radius:999px;
 }
-
 .timeline::-webkit-scrollbar-thumb{
   background:linear-gradient(135deg,#0068B5,#004A86);
   border-radius:999px;
@@ -135,23 +189,15 @@ img{
   scrollbar-color:#0068B5 rgba(0,0,0,0.10);
 }
 
-.timeline:active{
-  cursor:grabbing;
-}
+.timeline:active{ cursor:grabbing; }
 
 .timeline.dragging{
   cursor:grabbing;
-
-  /* Disable snap while dragging */
   scroll-snap-type:none;
   scroll-behavior:auto;
-
-  user-select:none;
 }
 
-.timeline.dragging *{
-  user-select:none;
-}
+.timeline.dragging *{ user-select:none; }
 
 /* Prevent browser image dragging */
 .timeline img{
@@ -160,13 +206,9 @@ img{
 }
 
 /* Allow dragging even when starting on images */
-.timeline .card-img{
-  pointer-events:none;
-}
+.timeline .card-img{ pointer-events:none; }
 
-/* =====================
-   CARD
-===================== */
+/* Timeline Cards */
 .card{
   background:var(--card);
   border:1px solid var(--line);
@@ -182,7 +224,6 @@ img{
   box-shadow:0 10px 24px rgba(0,0,0,0.14);
   transition:transform .25s, box-shadow .25s, border-color .25s;
 
-  /* IMPORTANT: keeps internal layout stable */
   display:flex;
   flex-direction:column;
 }
@@ -191,27 +232,53 @@ img{
   transform:translateY(-12px) scale(1.03);
   border-color:var(--intel-blue);
   box-shadow:
-    0 26px 60px var(--shadow-strong),
+    0 26px 60px rgba(0,0,0,0.28),
     0 0 0 6px var(--glow);
 }
 
+/* Direction-friendly header row */
 .card-top{
   display:flex;
   justify-content:space-between;
+  align-items:center;
+  gap:10px;
   margin-bottom:10px;
 }
 
-.year{
-  padding:6px 10px;
-  border-radius:999px;
-  background:rgba(0,104,181,0.15);
-  font-weight:bold;
+/* In RTL, reverse header row contents */
+body.rtl .card-top{
+  flex-direction: row-reverse;
+}/* RTL: only reverse timeline order on DESKTOP */
+@media (min-width: 751px){
+  body.rtl .timeline{
+    flex-direction: row-reverse;
+  }
+}
+
+/* RTL: on MOBILE, force vertical stacking no matter what */
+@media (max-width: 750px){
+  body.rtl .timeline{
+    flex-direction: column;
+  }
+}
+
+
+/* Revert year badge to plain image (no circle/bubble) */
+.year-badge{
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: block;       /* or inline-block */
+  flex-shrink: 0;
 }
 
 .year-badge img{
-  width:50%;
-  height:50%;
-  object-fit:contain;
+  width: 44px;          /* adjust size as you like */
+  height: auto;
+  object-fit: contain;
 }
 
 .card-img{
@@ -222,21 +289,16 @@ img{
   transition:transform .25s;
 }
 
-.card:hover .card-img{
-  transform:scale(1.05);
-}
+.card:hover .card-img{ transform:scale(1.05); }
 
 .card-summary{
   margin:0 0 10px;
   color:var(--muted);
 }
 
-/* =====================
-   REVEAL (DESKTOP HOVER)
-   Key fix: reveal happens within reserved space
-===================== */
+/* Reveal (desktop hover) */
 .card-more{
-  margin-top:auto;   /* pushes reveal area to bottom */
+  margin-top:auto;
   max-height:0;
   opacity:0;
   overflow:hidden;
@@ -244,13 +306,11 @@ img{
 }
 
 .card:hover .card-more{
-  max-height:120px; /* reveal space inside card without growing timeline */
+  max-height:120px;
   opacity:1;
 }
 
-.reveal-toggle{
-  display:none;
-}
+.reveal-toggle{ display:none; }
 
 .reveal-button{
   display:none;
@@ -264,10 +324,41 @@ img{
   cursor:pointer;
 }
 
-/* =====================
-   MOBILE
-===================== */
+/* Subscription */
+.subscribe-card{
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.10);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 10px 24px rgba(0,0,0,0.10);
+}
+
+.required{
+  color:#B42318;
+}
+
+/* Footer */
+.site-footer{
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(0,0,0,0.10);
+}
+
+.footer-link{
+  color: var(--intel-blue-dark);
+  text-decoration: none;
+}
+.footer-link:hover,
+.footer-link:focus{
+  text-decoration: underline;
+}
+
+/* MOBILE */
 @media (max-width: 750px){
+  body{
+    background-attachment: scroll;
+  }
+
   .hero-inner{
     flex-direction:column;
     align-items:flex-start;
@@ -280,22 +371,16 @@ img{
     scroll-snap-type:none;
     cursor:auto;
 
-    /* Restore normal mobile scrolling */
     touch-action:auto;
     user-select:auto;
 
-    /* IMPORTANT: remove fixed height on mobile */
     height:auto;
     padding-bottom:0;
   }
 
-  .timeline:active{
-    cursor:auto;
-  }
+  .timeline:active{ cursor:auto; }
 
-  .card{
-    width:100%;
-  }
+  .card{ width:100%; }
 
   /* Disable hover motion on touch */
   .card:hover{
@@ -304,9 +389,7 @@ img{
   }
 
   /* Tap-to-reveal on mobile */
-  .reveal-button{
-    display:inline-block;
-  }
+  .reveal-button{ display:inline-block; }
 
   .card:hover .card-more{
     max-height:0;

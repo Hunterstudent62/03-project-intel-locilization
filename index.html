@@ -1,55 +1,158 @@
+<!-- index.html (FULL) -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intel: Sustainability Through the Ages</title>
+
+  <!-- Bootstrap CSS (JS swaps this to RTL when needed) -->
+  <link id="bs-css"
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Your custom CSS -->
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+  <!-- Skip link for keyboard users -->
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- Top utility bar (language toggle) -->
+  <div class="topbar">
+    <div class="container d-flex align-items-center justify-content-end gap-2 py-2">
+      <label for="langSelect" class="visually-hidden" data-i18n="languageLabel">Select language</label>
+      <i class="bi bi-translate" aria-hidden="true"></i>
+      <select id="langSelect" class="form-select form-select-sm lang-select" aria-label="Select language">
+        <option value="en" selected>English</option>
+        <option value="ar">العربية (Arabic)</option>
+      </select>
+    </div>
+  </div>
 
   <!-- HERO -->
-  <header class="hero" id="top">
-    <div class="hero-inner">
-      <img class="hero-logo" src="img/intel-header-logo.svg" alt="Intel Logo" />
+  <header class="hero" id="top" role="banner">
+    <div class="hero-inner container">
+      <img class="hero-logo" src="img/intel-header-logo.svg" alt="Intel logo" />
       <div class="hero-text">
-        <h1>Sustainability Through the Ages</h1>
-        <p>
-          Explore Intel’s journey through time and discover how innovation
-          has driven a more sustainable future for technology and our planet.
+        <h1 class="mb-2" data-i18n="heroTitle">Sustainability Through the Ages</h1>
+        <p class="mb-0" data-i18n="heroSubtitle">
+          Explore Intel’s journey through time and discover how innovation has helped shape a more
+          sustainable future for technology and our planet.
         </p>
       </div>
     </div>
   </header>
 
-  <main class="page">
+  <main id="main" class="page container" tabindex="-1">
 
-    <section class="timeline-wrap">
-      <h2 class="section-title">Timeline</h2>
+    <!-- 3-COLUMN SECTION (Bootstrap Grid + Icons + Buttons) -->
+    <section class="my-4" aria-labelledby="prioritiesHeading">
+      <h2 class="section-title mb-3" id="prioritiesHeading" data-i18n="prioritiesTitle">Sustainability Priorities</h2>
 
-      <section class="timeline">
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <div class="info-card h-100">
+            <h3 class="h5 d-flex align-items-center gap-2">
+              <i class="bi bi-lightning-charge-fill text-intel" aria-hidden="true"></i>
+              <span data-i18n="priority1Title">Clean Energy</span>
+            </h3>
+            <p class="text-muted mb-3" data-i18n="priority1Body">
+              Increasing renewable electricity and improving energy efficiency across global operations.
+            </p>
+            <button
+              type="button"
+              class="btn btn-intel"
+              data-bs-toggle="modal"
+              data-bs-target="#learnMoreModal"
+              data-modal-title-key="priority1ModalTitle"
+              data-modal-body-key="priority1ModalBody"
+              data-i18n="learnMore">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="info-card h-100">
+            <h3 class="h5 d-flex align-items-center gap-2">
+              <i class="bi bi-droplet-half text-intel" aria-hidden="true"></i>
+              <span data-i18n="priority2Title">Water Stewardship</span>
+            </h3>
+            <p class="text-muted mb-3" data-i18n="priority2Body">
+              Conserving water and supporting watershed restoration where facilities operate.
+            </p>
+            <button
+              type="button"
+              class="btn btn-intel"
+              data-bs-toggle="modal"
+              data-bs-target="#learnMoreModal"
+              data-modal-title-key="priority2ModalTitle"
+              data-modal-body-key="priority2ModalBody"
+              data-i18n="learnMore">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="info-card h-100">
+            <h3 class="h5 d-flex align-items-center gap-2">
+              <i class="bi bi-recycle text-intel" aria-hidden="true"></i>
+              <span data-i18n="priority3Title">Waste Reduction</span>
+            </h3>
+            <p class="text-muted mb-3" data-i18n="priority3Body">
+              Reducing waste through smarter materials, recycling, and improved manufacturing processes.
+            </p>
+            <button
+              type="button"
+              class="btn btn-intel"
+              data-bs-toggle="modal"
+              data-bs-target="#learnMoreModal"
+              data-modal-title-key="priority3ModalTitle"
+              data-modal-body-key="priority3ModalBody"
+              data-i18n="learnMore">
+              Learn More
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-wrap my-4" aria-labelledby="timelineHeading">
+      <h2 class="section-title" id="timelineHeading" data-i18n="timelineTitle">Timeline</h2>
+
+      <!-- IMPORTANT FIX:
+           dir="ltr" makes Firefox scrollLeft behave consistently even in RTL page mode.
+           We still visually reverse cards in RTL using CSS (row-reverse). -->
+      <section class="timeline" dir="ltr" aria-label="Sustainability milestones timeline">
 
         <!-- 1968 -->
-        <article class="card">
+        <article class="card" aria-label="Milestone 1968 Intel Founded">
           <div class="card-top">
-            <span class="year-badge">
-            <img src="img/1968-removebg-preview.png" alt="1968 milestone icon">
+            <span class="year-badge" aria-hidden="true">
+              <img src="img/1968-removebg-preview.png" alt="" />
             </span>
-            <h3>Intel Founded</h3>
+            <h3 class="h5 m-0" data-i18n="m1968Title">Intel Founded</h3>
           </div>
 
-          <img class="card-img" src="img/1.jpg" alt="Intel founding milestone" />
+          <img class="card-img" src="img/1.jpg" alt="Historic photo representing Intel being founded" />
 
           <p class="card-summary">
             Intel Corporation is founded, laying the groundwork for decades of innovation.
           </p>
 
           <input type="checkbox" id="m1968" class="reveal-toggle">
-          <label for="m1968" class="reveal-button">More details</label>
+          <label for="m1968" class="reveal-button" data-i18n="moreDetails">More details</label>
 
           <div class="card-more">
-            <p>
+            <p class="mb-0">
               Robert Noyce and Gordon Moore rename NM Electronics to Intel Corporation,
               establishing a company that would shape modern computing.
             </p>
@@ -57,25 +160,25 @@
         </article>
 
         <!-- 1971 -->
-        <article class="card">
+        <article class="card" aria-label="Milestone 1971 First Microprocessor">
           <div class="card-top">
-            <span class="year-badge">
-            <img src="img/1971-removebg-preview.png" alt="1971 milestone icon">
+            <span class="year-badge" aria-hidden="true">
+              <img src="img/1971-removebg-preview.png" alt="" />
             </span>
-            <h3>First Microprocessor</h3>
+            <h3 class="h5 m-0" data-i18n="m1971Title">First Microprocessor</h3>
           </div>
 
-          <img class="card-img" src="img/2.jpg" alt="Intel 4004 microprocessor" />
+          <img class="card-img" src="img/2.jpg" alt="Intel 4004 microprocessor milestone image" />
 
           <p class="card-summary">
             The Intel 4004 launches the microprocessor revolution.
           </p>
 
           <input type="checkbox" id="m1971" class="reveal-toggle">
-          <label for="m1971" class="reveal-button">More details</label>
+          <label for="m1971" class="reveal-button" data-i18n="moreDetails">More details</label>
 
           <div class="card-more">
-            <p>
+            <p class="mb-0">
               The 4004 becomes the world’s first commercial microprocessor,
               enabling compact, programmable computing devices.
             </p>
@@ -83,75 +186,75 @@
         </article>
 
         <!-- 1978 -->
-        <article class="card">
+        <article class="card" aria-label="Milestone 1978 8086 Processor">
           <div class="card-top">
-            <span class="year-badge">
-            <img src="img/1978-removebg-preview.png" alt="1978 milestone icon">
+            <span class="year-badge" aria-hidden="true">
+              <img src="img/1978-removebg-preview.png" alt="" />
             </span>
-            <h3>8086 Processor</h3>
+            <h3 class="h5 m-0" data-i18n="m1978Title">8086 Processor</h3>
           </div>
 
-          <img class="card-img" src="img/3.jpg" alt="Intel 8086 processor" />
+          <img class="card-img" src="img/3.jpg" alt="Intel 8086 processor milestone image" />
 
           <p class="card-summary">
             Intel introduces the processor that defines the x86 architecture.
           </p>
 
           <input type="checkbox" id="m1978" class="reveal-toggle">
-          <label for="m1978" class="reveal-button">More details</label>
+          <label for="m1978" class="reveal-button" data-i18n="moreDetails">More details</label>
 
           <div class="card-more">
-            <p>
+            <p class="mb-0">
               The 8086 architecture becomes the foundation for most modern PCs and servers.
             </p>
           </div>
         </article>
 
         <!-- 1985 -->
-        <article class="card">
+        <article class="card" aria-label="Milestone 1985 386 Processor">
           <div class="card-top">
-            <span class="year-badge">
-            <img src="img/1985-removebg-preview.png" alt="1985 milestone icon">
+            <span class="year-badge" aria-hidden="true">
+              <img src="img/1985-removebg-preview.png" alt="" />
             </span>
-            <h3>386 Processor</h3>
+            <h3 class="h5 m-0" data-i18n="m1985Title">386 Processor</h3>
           </div>
 
-          <img class="card-img" src="img/4.jpg" alt="Intel 386 processor" />
+          <img class="card-img" src="img/4.jpg" alt="Intel 386 processor milestone image" />
 
           <p class="card-summary">
             A leap forward with 32-bit computing and multitasking.
           </p>
 
           <input type="checkbox" id="m1985" class="reveal-toggle">
-          <label for="m1985" class="reveal-button">More details</label>
+          <label for="m1985" class="reveal-button" data-i18n="moreDetails">More details</label>
 
           <div class="card-more">
-            <p>
+            <p class="mb-0">
               The Intel 386 enables advanced software and significantly improves system performance.
             </p>
           </div>
         </article>
 
         <!-- 2006 -->
-        <article class="card">
+        <article class="card" aria-label="Milestone 2006 Peak GHG Emissions">
           <div class="card-top">
-            <span class="year-badge">
-            <img src="img/2006-removebg-preview.png" alt="2006 milestone icon">
+            <span class="year-badge" aria-hidden="true">
+              <img src="img/2006-removebg-preview.png" alt="" />
             </span>
-            <h3>Peak GHG Emissions</h3>
+            <h3 class="h5 m-0" data-i18n="m2006Title">Peak GHG Emissions</h3>
           </div>
 
-          <img class="card-img" src="img/5.png" alt="Sustainability milestone" />
+          <img class="card-img" src="img/5.png" alt="Sustainability milestone representing peak emissions year" />
 
           <p class="card-summary">
             Intel reaches peak greenhouse gas emissions.
           </p>
 
           <input type="checkbox" id="m2006" class="reveal-toggle">
-          <label for="m2006" class="reveal-button">More details</label>
+          <label for="m2006" class="reveal-button" data-i18n="moreDetails">More details</label>
 
           <div class="card-more">
-            <p>
+            <p class="mb-0">
               Intel invests in renewable energy, chemical abatement, and efficient manufacturing
               to reverse emissions trends.
             </p>
@@ -159,100 +262,100 @@
         </article>
 
         <!-- 2020 -->
-        <article class="card">
+        <article class="card" aria-label="Milestone 2020 RISE Strategy">
           <div class="card-top">
-            <span class="year-badge">
-            <img src="img/2020-removebg-preview.png" alt="2020milestone icon">
+            <span class="year-badge" aria-hidden="true">
+              <img src="img/2020-removebg-preview.png" alt="" />
             </span>
-            <h3>RISE Strategy</h3>
+            <h3 class="h5 m-0" data-i18n="m2020Title">RISE Strategy</h3>
           </div>
 
-          <img class="card-img" src="img/6.png" alt="RISE strategy milestone" />
+          <img class="card-img" src="img/6.png" alt="RISE sustainability strategy milestone image" />
 
           <p class="card-summary">
             Intel launches its RISE sustainability framework.
           </p>
 
           <input type="checkbox" id="m2020" class="reveal-toggle">
-          <label for="m2020" class="reveal-button">More details</label>
+          <label for="m2020" class="reveal-button" data-i18n="moreDetails">More details</label>
 
           <div class="card-more">
-            <p>
+            <p class="mb-0">
               RISE focuses on Responsible, Inclusive, Sustainable, and Enabling actions across Intel’s operations.
             </p>
           </div>
         </article>
 
         <!-- 2022 -->
-        <article class="card">
+        <article class="card" aria-label="Milestone 2022 Net-Zero by 2040">
           <div class="card-top">
-            <span class="year-badge">
-            <img src="img/2022-removebg-preview.png" alt="2022milestone icon">
+            <span class="year-badge" aria-hidden="true">
+              <img src="img/2022-removebg-preview.png" alt="" />
             </span>
-            <h3>Net-Zero by 2040</h3>
+            <h3 class="h5 m-0" data-i18n="m2022Title">Net-Zero by 2040</h3>
           </div>
 
-          <img class="card-img" src="img/7.png" alt="Net-zero commitment" />
+          <img class="card-img" src="img/7.png" alt="Net-zero commitment milestone image" />
 
           <p class="card-summary">
             Intel commits to net-zero emissions by 2040.
           </p>
 
           <input type="checkbox" id="m2022" class="reveal-toggle">
-          <label for="m2022" class="reveal-button">More details</label>
+          <label for="m2022" class="reveal-button" data-i18n="moreDetails">More details</label>
 
           <div class="card-more">
-            <p>
+            <p class="mb-0">
               The goal covers Scope 1 and 2 emissions across all global Intel operations.
             </p>
           </div>
         </article>
 
         <!-- 2023 -->
-        <article class="card">
+        <article class="card" aria-label="Milestone 2023 Renewable Electricity">
           <div class="card-top">
-            <span class="year-badge">
-            <img src="img/2023-removebg-preview.png" alt="2023milestone icon">
+            <span class="year-badge" aria-hidden="true">
+              <img src="img/2023-removebg-preview.png" alt="" />
             </span>
-            <h3>Renewable Electricity</h3>
+            <h3 class="h5 m-0" data-i18n="m2023Title">Renewable Electricity</h3>
           </div>
 
-          <img class="card-img" src="img/8.png" alt="Renewable electricity milestone" />
+          <img class="card-img" src="img/8.png" alt="Renewable electricity milestone image" />
 
           <p class="card-summary">
             Intel achieves 99% renewable electricity usage worldwide.
           </p>
 
           <input type="checkbox" id="m2023" class="reveal-toggle">
-          <label for="m2023" class="reveal-button">More details</label>
+          <label for="m2023" class="reveal-button" data-i18n="moreDetails">More details</label>
 
           <div class="card-more">
-            <p>
+            <p class="mb-0">
               This milestone significantly reduces Intel’s carbon footprint and supports climate goals.
             </p>
           </div>
         </article>
 
         <!-- 2024 -->
-        <article class="card">
+        <article class="card" aria-label="Milestone 2024 Sustainability Summit">
           <div class="card-top">
-            <span class="year-badge">
-            <img src="img/2024-removebg-preview.png" alt="2024milestone icon">
+            <span class="year-badge" aria-hidden="true">
+              <img src="img/2024-removebg-preview.png" alt="" />
             </span>
-            <h3>Sustainability Summit</h3>
+            <h3 class="h5 m-0" data-i18n="m2024Title">Sustainability Summit</h3>
           </div>
 
-          <img class="card-img" src="img/9.png" alt="Intel sustainability summit" />
+          <img class="card-img" src="img/9.png" alt="Sustainability summit milestone image" />
 
           <p class="card-summary">
             Intel hosts its first Sustainability Summit.
           </p>
 
           <input type="checkbox" id="m2024" class="reveal-toggle">
-          <label for="m2024" class="reveal-button">More details</label>
+          <label for="m2024" class="reveal-button" data-i18n="moreDetails">More details</label>
 
           <div class="card-more">
-            <p>
+            <p class="mb-0">
               The summit brings together partners to collaborate on sustainable semiconductor manufacturing.
             </p>
           </div>
@@ -260,99 +363,431 @@
 
       </section>
 
-      <p class="hint">Take a look at Intel's sustainability journey through the timeline.</p>
+      <p class="hint" data-i18n="timelineHint">Take a look at Intel's sustainability journey through the timeline.</p>
+    </section>
+
+    <!-- SUBSCRIPTION FORM -->
+    <section class="my-5" aria-labelledby="subscribeHeading">
+      <div class="subscribe-card">
+        <h2 class="section-title mb-2" id="subscribeHeading" data-i18n="subscribeTitle">
+          Subscribe to our Sustainability Newsletter
+        </h2>
+        <p class="text-muted mb-3" data-i18n="subscribeSubtitle">
+          Get occasional updates about milestones, goals, and sustainability initiatives. You can unsubscribe anytime.
+        </p>
+
+        <form class="row g-3" action="#" method="post" aria-describedby="privacyNote">
+          <div class="col-12 col-md-6">
+            <label for="fullName" class="form-label" data-i18n="fullNameLabel">Full name</label>
+            <input type="text" id="fullName" name="fullName" class="form-control" autocomplete="name" />
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="email" class="form-label">
+              <span data-i18n="emailLabel">Email address</span> <span class="required">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              autocomplete="email"
+              required
+              aria-required="true"
+              placeholder="name@example.com" />
+          </div>
+
+          <div class="col-12">
+            <label for="region" class="form-label" data-i18n="regionLabel">Region</label>
+            <select id="region" name="region" class="form-select">
+              <option value="" data-i18n="regionPlaceholder">Select a region (optional)</option>
+              <option data-i18n="regionAmericas">Americas</option>
+              <option data-i18n="regionEMEA">EMEA</option>
+              <option data-i18n="regionAPAC">APAC</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="yes" id="consent" required aria-required="true">
+              <label class="form-check-label" for="consent">
+                <span data-i18n="consentLabel">I agree to receive sustainability updates by email.</span>
+                <span class="required">*</span>
+              </label>
+            </div>
+            <p class="small text-muted mt-2" id="privacyNote" data-i18n="privacyNote">
+              We respect your privacy. This form is a class demo—no data is actually submitted.
+            </p>
+          </div>
+
+          <div class="col-12 d-flex gap-2 flex-wrap">
+            <button type="submit" class="btn btn-intel" data-i18n="subscribeBtn">Subscribe</button>
+            <button type="reset" class="btn btn-outline-secondary" data-i18n="clearBtn">Clear</button>
+          </div>
+        </form>
+      </div>
     </section>
 
   </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer mt-5" role="contentinfo">
+    <div class="container py-4 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+      <div>
+        <strong data-i18n="footerTitle">Intel Sustainability Timeline</strong>
+        <div class="text-muted small" data-i18n="footerSubtitle">
+          Designed for global audiences (LTR + RTL) and accessibility.
+        </div>
+      </div>
+
+      <div class="d-flex gap-3">
+        <a class="footer-link" href="#top" data-i18n="backToTop">Back to top</a>
+        <a class="footer-link" href="#timelineHeading" data-i18n="footerTimeline">Timeline</a>
+        <a class="footer-link" href="#subscribeHeading" data-i18n="footerSubscribe">Subscribe</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Modal -->
+  <div class="modal fade" id="learnMoreModal" tabindex="-1" aria-labelledby="learnMoreTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="learnMoreTitle">Learn More</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close dialog"></button>
+        </div>
+        <div class="modal-body" id="learnMoreBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i18n="closeBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // --- RTL + Localization Support ---
+    const rtlLangs = new Set(["ar", "he", "fa", "ur"]);
+    const bsLink = document.getElementById("bs-css");
+    const langSelect = document.getElementById("langSelect");
+
+    let currentLang = "en";
+
+    const i18n = {
+      en: {
+        skipLink: "Skip to main content",
+        languageLabel: "Select language",
+
+        heroTitle: "Sustainability Through the Ages",
+        heroSubtitle: "Explore Intel’s journey through time and discover how innovation has helped shape a more sustainable future for technology and our planet.",
+
+        prioritiesTitle: "Sustainability Priorities",
+        priority1Title: "Clean Energy",
+        priority1Body: "Increasing renewable electricity and improving energy efficiency across global operations.",
+        priority2Title: "Water Stewardship",
+        priority2Body: "Conserving water and supporting watershed restoration where facilities operate.",
+        priority3Title: "Waste Reduction",
+        priority3Body: "Reducing waste through smarter materials, recycling, and improved manufacturing processes.",
+
+        learnMore: "Learn More",
+        closeBtn: "Close",
+
+        priority1ModalTitle: "Clean Energy",
+        priority1ModalBody: "A focus on renewable electricity and energy efficiency to reduce environmental impact across operations.",
+        priority2ModalTitle: "Water Stewardship",
+        priority2ModalBody: "Water conservation, reuse, and collaboration with local partners to support healthy watersheds.",
+        priority3ModalTitle: "Waste Reduction",
+        priority3ModalBody: "Reducing waste through better processes, recycling, and responsible materials management.",
+
+        timelineTitle: "Timeline",
+        timelineHint: "Take a look at Intel's sustainability journey through the timeline.",
+        moreDetails: "More details",
+
+        m1968Title: "Intel Founded",
+        m1971Title: "First Microprocessor",
+        m1978Title: "8086 Processor",
+        m1985Title: "386 Processor",
+        m2006Title: "Peak GHG Emissions",
+        m2020Title: "RISE Strategy",
+        m2022Title: "Net-Zero by 2040",
+        m2023Title: "Renewable Electricity",
+        m2024Title: "Sustainability Summit",
+
+        subscribeTitle: "Subscribe to our Sustainability Newsletter",
+        subscribeSubtitle: "Get occasional updates about milestones, goals, and sustainability initiatives. You can unsubscribe anytime.",
+        fullNameLabel: "Full name",
+        emailLabel: "Email address",
+        regionLabel: "Region",
+        regionPlaceholder: "Select a region (optional)",
+        regionAmericas: "Americas",
+        regionEMEA: "EMEA",
+        regionAPAC: "APAC",
+        consentLabel: "I agree to receive sustainability updates by email.",
+        privacyNote: "We respect your privacy. This form is a class demo—no data is actually submitted.",
+        subscribeBtn: "Subscribe",
+        clearBtn: "Clear",
+
+        footerTitle: "Intel Sustainability Timeline",
+        footerSubtitle: "Designed for global audiences (LTR + RTL) and accessibility.",
+        backToTop: "Back to top",
+        footerTimeline: "Timeline",
+        footerSubscribe: "Subscribe",
+      },
+
+      ar: {
+        skipLink: "تخطي إلى المحتوى الرئيسي",
+        languageLabel: "اختر اللغة",
+
+        heroTitle: "الاستدامة عبر العصور",
+        heroSubtitle: "استكشف رحلة إنتل عبر الزمن واكتشف كيف ساهم الابتكار في بناء مستقبل أكثر استدامة للتكنولوجيا وكوكبنا.",
+
+        prioritiesTitle: "أولويات الاستدامة",
+        priority1Title: "الطاقة النظيفة",
+        priority1Body: "زيادة استخدام الكهرباء المتجددة وتحسين كفاءة الطاقة عبر العمليات العالمية.",
+        priority2Title: "إدارة المياه",
+        priority2Body: "ترشيد المياه ودعم استعادة الأحواض المائية في المناطق التي تعمل فيها المنشآت.",
+        priority3Title: "تقليل النفايات",
+        priority3Body: "تقليل النفايات عبر مواد أكثر ذكاءً وإعادة التدوير وتحسين عمليات التصنيع.",
+
+        learnMore: "اقرأ المزيد",
+        closeBtn: "إغلاق",
+
+        priority1ModalTitle: "الطاقة النظيفة",
+        priority1ModalBody: "التركيز على الكهرباء المتجددة وكفاءة الطاقة لتقليل الأثر البيئي عبر العمليات.",
+        priority2ModalTitle: "إدارة المياه",
+        priority2ModalBody: "ترشيد المياه وإعادة استخدامها والتعاون مع الشركاء المحليين لدعم أحواض مائية صحية.",
+        priority3ModalTitle: "تقليل النفايات",
+        priority3ModalBody: "تقليل النفايات عبر تحسين العمليات وإعادة التدوير وإدارة المواد بشكل مسؤول.",
+
+        timelineTitle: "الخط الزمني",
+        timelineHint: "اطّلع على رحلة الاستدامة لدى إنتل من خلال الخط الزمني.",
+        moreDetails: "مزيد من التفاصيل",
+
+        m1968Title: "تأسيس إنتل",
+        m1971Title: "أول معالج دقيق",
+        m1978Title: "معالج 8086",
+        m1985Title: "معالج 386",
+        m2006Title: "ذروة انبعاثات الغازات",
+        m2020Title: "استراتيجية RISE",
+        m2022Title: "صفر انبعاثات بحلول 2040",
+        m2023Title: "كهرباء متجددة",
+        m2024Title: "قمة الاستدامة",
+
+        subscribeTitle: "اشترك في النشرة الإخبارية للاستدامة",
+        subscribeSubtitle: "احصل على تحديثات حول المحطات والأهداف ومبادرات الاستدامة. يمكنك إلغاء الاشتراك في أي وقت.",
+        fullNameLabel: "الاسم الكامل",
+        emailLabel: "البريد الإلكتروني",
+        regionLabel: "المنطقة",
+        regionPlaceholder: "اختر منطقة (اختياري)",
+        regionAmericas: "الأمريكيتان",
+        regionEMEA: "أوروبا/الشرق الأوسط/أفريقيا",
+        regionAPAC: "آسيا والمحيط الهادئ",
+        consentLabel: "أوافق على تلقي تحديثات الاستدامة عبر البريد الإلكتروني.",
+        privacyNote: "نحترم خصوصيتك. هذا النموذج تجريبي للصف—لن يتم إرسال أي بيانات فعليًا.",
+        subscribeBtn: "اشتراك",
+        clearBtn: "مسح",
+
+        footerTitle: "الخط الزمني لاستدامة إنتل",
+        footerSubtitle: "مصمم للجمهور العالمي (يسار-يمين ويمين-يسار) مع مراعاة سهولة الوصول.",
+        backToTop: "العودة للأعلى",
+        footerTimeline: "الخط الزمني",
+        footerSubscribe: "اشتراك",
+      }
+    };
+
+    function updateAllText(lang) {
+      const t = i18n[lang] || i18n.en;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+
+      currentLang = lang;
+    }
+
+    function applyLanguage(lang){
+      const isRTL = rtlLangs.has(lang);
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isRTL ? "rtl" : "ltr";
+      document.body.classList.toggle("rtl", isRTL);
+
+      bsLink.href = isRTL
+        ? "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+        : "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css";
+
+      updateAllText(lang);
+    }
+
+    const browserLang = (navigator.language || "en").slice(0, 2);
+    const initialLang = rtlLangs.has(browserLang) ? browserLang : "en";
+
+    langSelect.value = initialLang;
+    applyLanguage(initialLang);
+
+    langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
+
+    // --- Modal content injection (localized by key) ---
+    const learnMoreModal = document.getElementById("learnMoreModal");
+    learnMoreModal.addEventListener("show.bs.modal", (event) => {
+      const button = event.relatedTarget;
+      const t = i18n[currentLang] || i18n.en;
+
+      const titleKey = button?.getAttribute("data-modal-title-key");
+      const bodyKey  = button?.getAttribute("data-modal-body-key");
+
+      const title = (titleKey && t[titleKey]) ? t[titleKey] : (i18n.en[titleKey] || "Learn More");
+      const body  = (bodyKey && t[bodyKey]) ? t[bodyKey] : (i18n.en[bodyKey] || "");
+
+      document.getElementById("learnMoreTitle").textContent = title;
+      document.getElementById("learnMoreBody").textContent = body;
+    });
+  </script>
+
 <script>
-  // Desktop only. On mobile/tablet, do nothing.
-  if (window.matchMedia("(min-width: 751px)").matches) {
-    const timeline = document.querySelector(".timeline");
-    const cards = Array.from(document.querySelectorAll(".timeline .card"));
+document.addEventListener("DOMContentLoaded", () => {
+  const desktopQuery = window.matchMedia("(min-width: 751px)");
+  const timeline = document.querySelector(".timeline");
+  const cards = Array.from(document.querySelectorAll(".timeline .card"));
+  if (!timeline || !cards.length) return;
 
-    let isDragging = false;
-    let startX = 0;
-    let startScrollLeft = 0;
-    let moved = false;
+  let isEnabled = false;
 
-    function snapToNearestCard() {
-      if (!cards.length) return;
+  let isDragging = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+  let moved = false;
 
-      const targetScroll = timeline.scrollLeft;
+  function snapToNearestCard() {
+    const targetScroll = timeline.scrollLeft;
 
-      let closestCard = cards[0];
-      let closestDistance = Infinity;
+    let closestCard = cards[0];
+    let closestDistance = Infinity;
 
-      for (const card of cards) {
-        const distance = Math.abs(card.offsetLeft - targetScroll);
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closestCard = card;
-        }
+    for (const card of cards) {
+      const dist = Math.abs(card.offsetLeft - targetScroll);
+      if (dist < closestDistance) {
+        closestDistance = dist;
+        closestCard = card;
       }
-
-      if (targetScroll < cards[0].offsetLeft + 40) {
-        timeline.scrollTo({ left: 0, behavior: "smooth" });
-        return;
-      }
-
-      timeline.scrollTo({ left: closestCard.offsetLeft, behavior: "smooth" });
     }
 
-    timeline.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (targetScroll < 40) {
+      timeline.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
 
-      const rect = timeline.getBoundingClientRect();
-      const scrollbarZoneHeight = 18;
-      const clickY = e.clientY - rect.top;
+    timeline.scrollTo({ left: closestCard.offsetLeft, behavior: "smooth" });
+  }
 
-      // Allow normal scrollbar interaction
-      if (clickY > rect.height - scrollbarZoneHeight) return;
+  function onPointerDown(e) {
+    if (!isEnabled) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
 
-      isDragging = true;
+    const rect = timeline.getBoundingClientRect();
+    const scrollbarZoneHeight = 18;
+    const clickY = e.clientY - rect.top;
+
+    // Let the scrollbar work normally
+    if (clickY > rect.height - scrollbarZoneHeight) return;
+
+    isDragging = true;
+    moved = false;
+
+    timeline.classList.add("dragging");
+    timeline.setPointerCapture(e.pointerId);
+
+    startX = e.clientX;
+    startScrollLeft = timeline.scrollLeft;
+  }
+
+  function onPointerMove(e) {
+    if (!isEnabled || !isDragging) return;
+
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 4) moved = true;
+
+    timeline.scrollLeft = startScrollLeft - dx;
+    e.preventDefault();
+  }
+
+  function endDrag() {
+    if (!isEnabled || !isDragging) return;
+
+    isDragging = false;
+    timeline.classList.remove("dragging");
+
+    if (moved) {
+      snapToNearestCard();
       moved = false;
-
-      timeline.classList.add("dragging");
-      timeline.setPointerCapture(e.pointerId);
-
-      startX = e.clientX;
-      startScrollLeft = timeline.scrollLeft;
-    });
-
-    timeline.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 4) moved = true;
-
-      timeline.scrollLeft = startScrollLeft - dx;
-      e.preventDefault();
-    });
-
-    function endDrag() {
-      if (!isDragging) return;
-
-      isDragging = false;
-      timeline.classList.remove("dragging");
-
-      if (moved) {
-        snapToNearestCard();
-        moved = false;
-      }
     }
+  }
 
+  function onClick(e) {
+    if (!isEnabled) return;
+    if (moved) {
+      e.preventDefault();
+      e.stopPropagation();
+      moved = false;
+    }
+  }
+
+  function enableTimelineDrag() {
+    if (isEnabled) return;
+    isEnabled = true;
+
+    timeline.addEventListener("pointerdown", onPointerDown);
+    timeline.addEventListener("pointermove", onPointerMove);
     timeline.addEventListener("pointerup", endDrag);
     timeline.addEventListener("pointercancel", endDrag);
     timeline.addEventListener("pointerleave", endDrag);
-
-    timeline.addEventListener("click", (e) => {
-      if (moved) {
-        e.preventDefault();
-        e.stopPropagation();
-        moved = false;
-      }
-    });
+    timeline.addEventListener("click", onClick);
   }
+
+  function disableTimelineDrag() {
+    if (!isEnabled) return;
+    isEnabled = false;
+
+    // Make sure a drag can't get "stuck"
+    isDragging = false;
+    timeline.classList.remove("dragging");
+
+    timeline.removeEventListener("pointerdown", onPointerDown);
+    timeline.removeEventListener("pointermove", onPointerMove);
+    timeline.removeEventListener("pointerup", endDrag);
+    timeline.removeEventListener("pointercancel", endDrag);
+    timeline.removeEventListener("pointerleave", endDrag);
+    timeline.removeEventListener("click", onClick);
+  }
+
+  function updateDragMode() {
+    const isDesktop = desktopQuery.matches;
+    const isRTL = document.documentElement.dir === "rtl";
+
+    // Only enable drag in Desktop + LTR
+    if (isDesktop && !isRTL) enableTimelineDrag();
+    else disableTimelineDrag();
+  }
+
+  // Run once at load
+  updateDragMode();
+
+  // Re-run when screen size crosses breakpoint
+  desktopQuery.addEventListener("change", updateDragMode);
+
+  // Re-run when your language switch changes dir/class.
+  // This watches for changes to <html dir="...">
+  const observer = new MutationObserver(updateDragMode);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
+
+  // OPTIONAL: if your code toggles body.rtl only, watch that too:
+  const bodyObserver = new MutationObserver(updateDragMode);
+  bodyObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+});
 </script>
 </body>
 </html>
+
