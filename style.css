@@ -1,0 +1,320 @@
+:root{
+  --intel-blue:#0068B5;
+  --intel-blue-dark:#004A86;
+  --bg:#F5F7FB;
+  --card:#FFFFFF;
+  --text:#0B1220;
+  --muted:#4B5563;
+  --line:rgba(0,0,0,0.12);
+  --shadow-strong:rgba(0,0,0,0.32);
+  --glow:rgba(0,104,181,0.55);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  color:var(--text);
+
+  background-image: url("img/intelbg.avif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.page{
+  background: rgba(245, 247, 251, 1.0);
+  border-radius: 18px;
+}
+
+img{
+  display:block;
+  max-width:100%;
+}
+
+.page{
+  width:min(1100px,92%);
+  margin:0 auto;
+  padding:30px 0 50px;
+}
+
+/* =====================
+   HERO
+===================== */
+.hero{
+  background:linear-gradient(135deg,var(--intel-blue),var(--intel-blue-dark));
+  color:white;
+}
+
+.hero-inner{
+  width:min(1100px,92%);
+  margin:0 auto;
+  padding:34px 0;
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.hero-logo{ width:120px; }
+
+.hero-text h1{
+  margin:0 0 8px;
+  font-size:clamp(1.6rem,3vw,2.4rem);
+}
+
+.hero-text p{
+  margin:0;
+  max-width:65ch;
+  color:rgba(255,255,255,0.92);
+}
+
+/* =====================
+   SECTION
+===================== */
+.section-title{
+  margin:0 0 14px;
+  color:var(--intel-blue-dark);
+}
+
+.hint{
+  margin-top:14px;
+  color:var(--muted);
+}
+
+/* =====================
+   TIMELINE (DESKTOP)
+   Key fix: fixed height + reserved scrollbar space
+===================== */
+.timeline{
+  display:flex;
+  gap:16px;
+
+  overflow-x:auto;
+  overflow-y:hidden;
+
+  /* IMPORTANT: prevents scrollbar from shifting when cards reveal details */
+  height: 420px;
+
+  /* Extra padding keeps scrollbar far from hover expansion */
+  padding-bottom: 32px;
+
+  /* Scroll snapping */
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+
+  /* Drag UX */
+  cursor:grab;
+  touch-action:pan-x;
+  user-select:none;
+
+  /* Prevent scrollbar jumping */
+  scrollbar-gutter: stable;
+}
+
+/* Bigger Intel-blue scrollbar */
+.timeline::-webkit-scrollbar{
+  height:18px;
+}
+
+.timeline::-webkit-scrollbar-track{
+  background:rgba(0,0,0,0.10);
+  border-radius:999px;
+}
+
+.timeline::-webkit-scrollbar-thumb{
+  background:linear-gradient(135deg,#0068B5,#004A86);
+  border-radius:999px;
+  border:4px solid rgba(0,0,0,0.10);
+}
+
+/* Firefox scrollbar */
+.timeline{
+  scrollbar-width:thick;
+  scrollbar-color:#0068B5 rgba(0,0,0,0.10);
+}
+
+.timeline:active{
+  cursor:grabbing;
+}
+
+.timeline.dragging{
+  cursor:grabbing;
+
+  /* Disable snap while dragging */
+  scroll-snap-type:none;
+  scroll-behavior:auto;
+
+  user-select:none;
+}
+
+.timeline.dragging *{
+  user-select:none;
+}
+
+/* Prevent browser image dragging */
+.timeline img{
+  -webkit-user-drag:none;
+  user-drag:none;
+}
+
+/* Allow dragging even when starting on images */
+.timeline .card-img{
+  pointer-events:none;
+}
+
+/* =====================
+   CARD
+===================== */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+
+  width:290px;
+  flex:0 0 auto;
+
+  padding:14px;
+
+  scroll-snap-align:start;
+
+  box-shadow:0 10px 24px rgba(0,0,0,0.14);
+  transition:transform .25s, box-shadow .25s, border-color .25s;
+
+  /* IMPORTANT: keeps internal layout stable */
+  display:flex;
+  flex-direction:column;
+}
+
+.card:hover{
+  transform:translateY(-12px) scale(1.03);
+  border-color:var(--intel-blue);
+  box-shadow:
+    0 26px 60px var(--shadow-strong),
+    0 0 0 6px var(--glow);
+}
+
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+.year{
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(0,104,181,0.15);
+  font-weight:bold;
+}
+
+.year-badge img{
+  width:50%;
+  height:50%;
+  object-fit:contain;
+}
+
+.card-img{
+  height:145px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:10px;
+  transition:transform .25s;
+}
+
+.card:hover .card-img{
+  transform:scale(1.05);
+}
+
+.card-summary{
+  margin:0 0 10px;
+  color:var(--muted);
+}
+
+/* =====================
+   REVEAL (DESKTOP HOVER)
+   Key fix: reveal happens within reserved space
+===================== */
+.card-more{
+  margin-top:auto;   /* pushes reveal area to bottom */
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transition:max-height .25s, opacity .25s;
+}
+
+.card:hover .card-more{
+  max-height:120px; /* reveal space inside card without growing timeline */
+  opacity:1;
+}
+
+.reveal-toggle{
+  display:none;
+}
+
+.reveal-button{
+  display:none;
+  margin-bottom:10px;
+  padding:8px 12px;
+  border-radius:10px;
+  border:1px solid rgba(0,104,181,0.35);
+  background:rgba(0,104,181,0.12);
+  color:var(--intel-blue-dark);
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* =====================
+   MOBILE
+===================== */
+@media (max-width: 750px){
+  .hero-inner{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .timeline{
+    flex-direction:column;
+    overflow:visible;
+
+    scroll-snap-type:none;
+    cursor:auto;
+
+    /* Restore normal mobile scrolling */
+    touch-action:auto;
+    user-select:auto;
+
+    /* IMPORTANT: remove fixed height on mobile */
+    height:auto;
+    padding-bottom:0;
+  }
+
+  .timeline:active{
+    cursor:auto;
+  }
+
+  .card{
+    width:100%;
+  }
+
+  /* Disable hover motion on touch */
+  .card:hover{
+    transform:none;
+    box-shadow:0 10px 24px rgba(0,0,0,0.14);
+  }
+
+  /* Tap-to-reveal on mobile */
+  .reveal-button{
+    display:inline-block;
+  }
+
+  .card:hover .card-more{
+    max-height:0;
+    opacity:0;
+  }
+
+  .reveal-toggle:checked ~ .card-more{
+    max-height:160px;
+    opacity:1;
+  }
+}
